@@ -14,4 +14,6 @@ dingen die ik in de iso wil hebben
 - als het mogelijk is ook mn inlog gegevens automatisch aanmaken
 
 
+[arch download & setup](https://github.com/vsheo/only-arch/wiki/arch-download-&-setup) 
+
 zal beginnen met een arch opzetten met hyprland in ee vm
