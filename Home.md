@@ -7,10 +7,11 @@ Als ik later iets wil aanpassen of toevoegen, kan ik hier gemakkelijk terugvinde
 
 
 dingen die ik in de iso wil hebben
-- [ ] Hyprland window manager met waybar
-- [ ] al mn apps
-- [ ] kitty terminal met lazyvim
-- [ ] als het mogelijk is ook mn inlog gegevens automatisch aanmaken
+- Hyprland window manager met waybar
+- al mn apps
+- een global search bar
+- kitty terminal met lazyvim
+- als het mogelijk is ook mn inlog gegevens automatisch aanmaken
 
 
 zal beginnen met een arch opzetten met hyprland in ee vm
