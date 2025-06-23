@@ -15,6 +15,9 @@ daarna kunnen we Hyprland instaleren:
 sudo pacman -S hyprland
 ```
 
+**_Hyprland kan je niet in virtualbox draaien. je kan of een ander vm hosting saoftware gebruiken. of het op een laptop doen. ik zal het op een oude laptop uit proberen_**
+
+
 
 ## Hyprland conf
 open kitty
