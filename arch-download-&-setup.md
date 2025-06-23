@@ -33,6 +33,7 @@ dit zijn de instellingen die ik heb gekozen:
 - mirror is waar arch dingen ophaald om te instaleren
   - hier kies ik bij regions: Nederland
 - disk configuration, dit is hoe je je SSD partitioned
+  - best effort default partition layout
   - [btrfs](https://wiki.archlinux.org/title/Btrfs): gebruikt copy on write, waardoor het makkelijk is om snapshots te maken en terug te gaan ingeval je systeem crashed
 - bootloader laat ik op grub
 - hostname kan je zelf bedenken
