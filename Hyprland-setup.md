@@ -17,6 +17,7 @@ sudo pacman -S hyprland
 
 **_Hyprland kan je niet in virtualbox draaien. je kan of een ander vm hosting saoftware gebruiken. of het op een laptop doen. ik zal het op een oude laptop uit proberen_**
 
+**_de stappen van [deze wiki](https://github.com/vsheo/only-arch/wiki/arch-download-&-setup) heb ik weer gevolgd_**
 
 
 ## Hyprland conf
