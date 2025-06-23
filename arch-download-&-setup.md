@@ -31,6 +31,7 @@ uitvoeren, dit is een hulpmiddel om alles opte zetten in arch
 dit zijn de instellingen die ik heb gekozen:
 - language is taal
 - mirror is waar arch dingen ophaald om te instaleren
+  - hier kies ik bij regions: Nederland
 - disk configuration, dit is hoe je je SSD partitioned
   - [btrfs](https://wiki.archlinux.org/title/Btrfs): gebruikt copy on write, waardoor het makkelijk is om snapshots te maken en terug te gaan ingeval je systeem crashed
 - bootloader laat ik op grub
