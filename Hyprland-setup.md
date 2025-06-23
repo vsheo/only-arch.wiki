@@ -21,14 +21,6 @@ sudo pacman -S hyprland
 
 
 ## Hyprland conf
-open kitty
-
-
-
-
-
-
-
 
 als dit geinstaleerd is dan kan uit loggen,
 voordat je inlogd doe dit:
