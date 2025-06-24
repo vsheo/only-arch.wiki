@@ -41,7 +41,11 @@ maar ik zie alleen een achtergrond.
 volgens de video zou je nu ook de kitty terminal kunnen openen.
 maar dat lukt nog niet.
 
+_**er was niks mis, ik wist gewoon niet dat de super key `command` is op mac**_
 
-
+in deze file kan je de settings voor alles vinden in hyprland, je kean het met nano of vim openen:
+```
+~/.config/hypr/hyprland.conf
+```
 
 
