@@ -57,7 +57,9 @@ haal deze regel weg, soms zorgt het ervoor dat je een warning krijgt.
 
 
 - [Scale resolution](#Scale-resolution)
-- [ss](#ss)
+- [Wofi](#Wofi)
+- [waybar](#waybar)
+
 
 ### Scale resolution
 [`hyprctl`](https://wiki.hypr.land/Configuring/Using-hyprctl/) is een command-line tool om Hyprland te beheren en informatie op te vragen over de compositor en actieve sessies.
@@ -80,7 +82,7 @@ je moet het 2 keer geschreven hebben als je een extra monitor hebt.
 de eerste kan ik niet aanpassen/ anders krijg ik een warning
 
 
-### Programs
+### Wofi
 in `~/.config/hypr/hyprland.conf` kan je al zien welke programs hyprland wilt gebruiken.
 maar deze werken nog niet omdat ze niet geinstaleerd zijn
 
@@ -114,8 +116,97 @@ SUPER + {arrow keys}
 ```
 
 
-### ss
+### waybar
+
+[`waybar`](https://wiki.hypr.land/Useful-Utilities/Status-Bars/#waybar) is een customizable statusbar voor Wayland, vaak gebruikt met Hyprland als systeeminformatie- en werkbalk
+
+bij autostart kan je dit vinden in `~/.config/hypr/hyprland.conf`
+
+autostart maakt het mogelijk om programs of scripts te starten wanneer je computer opstart
+
+waybar download:
+```
+sudo pacman -S waybar
+```
+
+om waybar op te starten, zonde je computer te restarten run `waybar` in je terminal
+
+waybar glyphs/icons, en heeft font awesome nodig; 
+`ctrl + c`
+uit waybar
+en run:
+```
+sudo pacman -S ttf-font-awesome
+```
+als je waybar nu opstart dan zien de icons er beter uit
 
 
+### waybar configuration
+[waybar configuration](https://github.com/Alexays/Waybar/wiki/Configuration)
+dit zit in:
+```
+~/.config/waybar/
+```
+
+we kunnen onze eigen config maken.
+ik zal de [basic config](https://github.com/Alexays/Waybar/blob/master/resources/config.jsonc) gebruiken, en vandaaruit aanpassen
+
+we moeken een directory maken en daarin een config file voor waybar, dat kan met deze command:
+```
+mkdir -p ~/.config/waybar && touch ~/.config/waybar/config
+
+```
+
+daarna kunnen we met nano `~/.config/waybar/config` openen, en de default config erin pasten
+
+als dit goed werkt, dan is er nog niks veranderd als je `waybar opstart`
 
 
+### waybar modules
+in `~/.config/waybar/config` vind je modules die waybar gebruikt.
+er staat nu `sway`
+maar wij gebruiken dat niet, we gebruiken `hyprland`
+dus deze kunnen we weg halen.
+onder `modules-left` deze weg halen:
+- `sway/mode`
+- `sway/scratchpad`
+- `custom/media`
+
+en verander:
+- `sway/workspaces` naar `hyprland/workspaces`
+- `sway/window` naar `hyprland/window`
+
+save en exit
+
+waybar heeft nu workspaces aan de linker kant
+en in het midden laat het zien waarin we nu zitten, veranderd met hover.
+
+
+terug naar `~/.config/waybar/config`
+is er wat meer naar onder `Modules configuration`
+hier staat `sway/workspaces`, dit kan veranderd worden naar `hyprland/workspaces`
+en uncomment de configuration (`Modules configuration` mag als comment blijven, alles eronder uncomment)
+
+onder `format icons` kan is standaard ingesteld dan bepaalde icons te zien is voor elke workspace.
+ik heb dit niet nodig, die ik haal 1 tot en met 5 weg
+
+ik wil alleen weten op welke workspace ik zit, daarvoor heb ik alleen deze nodig:
+- `urgent`
+- `focused`, verander deze naar `active` voor hyprland
+- `default`
+
+save en exit
+als je nu van workspaze veranderd met `SUPER + {getal}`
+dan veranderd de active mee
+
+Nu willen we ervoor zorgen dat waybar opstart wanneer we de computer opstarten.
+in `~/.config/waybar/config` onder `AUTOSTART`
+en type, op een newline:
+```
+exec-once = waybar
+```
+
+`SUPER + M`  om uit te loggen
+
+
+als we nu opstarten dan is waytbar vanzelf aan
