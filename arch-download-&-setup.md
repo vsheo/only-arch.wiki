@@ -104,3 +104,27 @@ en log in met je root password, en p[robeer de vorige commands opnieuw
 nu ben je op de inlog scherm
 
 
+## networkmanager
+om gebruik te maken van wifi heb je network manager nodig
+ik heb stap 2 van [deze tutorial](https://www.siberoloji.com/how-to-enable-and-use-networkmanager-on-arch-linux/#step-2-install-networkmanager) gevold
+
+```
+sudo pacman -S networkmanager
+```
+```
+sudo systemctl enable NetworkManager
+```
+```
+sudo systemctl start NetworkManager
+```
+
+als wet werk zal je met deze command
+```
+systemctl status NetworkManager
+```
+ergens `active (running)` zien staan
+
+na een reboot zal je in settings nu Wi-Fi zien staan
+
+_**ik moest hiervoor eerst drivers downloaden voor mn Wi-Fi kaart, dit is voor elke computer anders.**_
+_**soms gaat het vanzelf, dit laat ik weg**_
