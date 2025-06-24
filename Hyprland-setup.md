@@ -101,7 +101,13 @@ super + R
 
 nu kunnen we van hieruit apps openen zoals een web browser.
 
+
 **_zodat je naar deze repo kan gaan om command te copy en pasten_**
+
+om te switchen van window
+```
+SUPER + {arrow keys}
+```
 
 
 ### 
