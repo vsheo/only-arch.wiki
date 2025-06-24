@@ -15,7 +15,13 @@ daarna kunnen we Hyprland instaleren:
 sudo pacman -S hyprland
 ```
 
-**_Hyprland kan je niet in virtualbox draaien. je kan of een ander vm hosting saoftware gebruiken. of het op een laptop doen. ik zal het op een oude laptop uit proberen_**
+
+## Probleem V1.0
+elke keer dat ik hyprland in virtualbox probeer op te starten,
+krijg ik een awarte sherm.
+even later ben ik weer terug op het inlog scherm.
+
+**_ik heb uit gevonden dat je Hyprland niet in virtualbox draaien. je kan of een ander vm hosting software gebruiken. of het op een laptop doen. ik zal het op een oude laptop uit proberen_**
 
 **_de stappen van [deze wiki](https://github.com/vsheo/only-arch/wiki/arch-download-&-setup) heb ik weer gevolgd_**
 
@@ -29,8 +35,11 @@ voordat je inlogd doe dit:
 - selecteer daar hyprland
 - en log daarna in
 
-
-
+## Probleem V2.0
+Hyperland start nu op.
+maar ik zie alleen een achtergrond.
+volgens de video zou je nu ook de kitty terminal kunnen openen.
+maar dat lukt nog niet.
 
 
 
