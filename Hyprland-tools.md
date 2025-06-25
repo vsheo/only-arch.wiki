@@ -167,14 +167,48 @@ je kan je screen nu locken met: `shift + SUPER + L`
 ## Hypridle
 [`Hypridle`](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/) is een lichte en customizable idle daemon voor Wayland, bedoeld om automatisch acties uit te voeren (zoals vergrendelen of slapen) na inactiviteit in Hyprland.
 
+download hypridle:
+```
+yay -S hypridle
+```
+Maak nu een config fle voor hypridle
+```
+touch ~/.config/hypr/hypridle.conf
+```
+
+in deze conf zetten we deze example code:
+```
+listener {
+    timeout = 500
+    on-timeout = notify-send "You are idle!"
+    on-resume = notify-send "Welcome back!"
+}
+```
+timeout:in seconds.
+on-timeout: command to run when timeout has passed.
+on-resume: command to run when activity is detected after timeout has fired.
+
+test als het werkt door in de terminal deze command uit te voeren: `hypridle`
+
+Als het werkt kunnen we nu dat veranderen naar dit, zodat onze lockscreen na 500 seconden komt.
+```
+general {
+    lock_cmd = pidof hyprlock || hyprlock
+}
+
+listener {
+    timeout = 500
+    on-timeout = loginctl lock-session
+}
+```
 
 
+Bij AUTOSTART kunnen we nu hypridle toevoegen
 
-
-
-
-
-
+deze `exec-once = waybar & swaync` veranderen we naar:
+```
+exec-once = waybar & swaync & hypridle
+```
 
 
 
