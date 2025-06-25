@@ -22,11 +22,10 @@ Essentials (in order):
 - [hyprland tools](https://github.com/vsheo/only-arch/wiki/Hyprland-tools)
 - [hypr tools customization](https://github.com/vsheo/only-arch/wiki/Hypr-tools-visual-customization)
 
-Neovim
-- [neovim IDE](https://www.youtube.com/watch?v=zHTeCSVAFNY&t=11s)
-
 Terminal
-- [beautify Mac/Linux terminal](https://www.youtube.com/watch?v=ZDV4edcaXSY&t=410s)
+- [Neovim IDE setup](https://github.com/vsheo/only-arch/wiki/Neovim-IDE-setup)
+
+
 
 
 
