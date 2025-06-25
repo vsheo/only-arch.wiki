@@ -65,6 +65,37 @@ download SwayNotificationCenter:
 yay -S swaync
 ```
 
+swaync is alleen een notification deamon, het laat alleen notificaties zien op scherm.<br>
+we hebben een ander library nodig die notificaties naar deze deamon verstuurd.<br>
+ik heb GNOME geinstaleerd, en GNOME maakt standaard gebruik van `lib notify`<br>
+`lib notify` laat dus `swaync` weten wanneer er iets gebeurt<br>
+`swaync` laat ons dan weten wat er is gebeurt, met een pop up
+
+
+om te testen als dit werkt:
+- open een terminal en run `swaync`
+- open een tweede terminal en run:
+```
+notify-send "dit is een test"
+```
+
+dit zal een pop up notifycation maken van de tekst
+
+als we nu een screenshot maken, dan zien we vanzelf een notification
+
+
+## Run tools on start up & keybind tools
+
+
+
+
+
+
+
+
+
+
+
 
 
 
