@@ -57,7 +57,80 @@ nano ~/.config/hypr/hyprpaper.conf
 
 dan zien we dat die file bestaat en dat [dit](https://github.com/typecraft-dev/dotfiles/blob/master/hyprpaper/.config/hypr/hyprpaper.conf) erin geschreven staat
 
+deze repo heeft al backgrounds, dus in `~`/dotfiles` directory kunnen we dat ophalen met `stow`
+```
+stow backgrounds
+```
+nu zijn deze backgrounds in in de `~/.config/backgrounds` folder
 
+als we deze command uitvoeren in de terminal, dan start hyprpaper op:
+```
+hyprpaper &
+```
+de `&` xorgt ervoor dat het activce blijft ookal stop je het met `ctrl + c` in de terminal
+
+
+
+## Terminal background
+in hyprland gebruiken we kitty emulator, deze kunnen we ook customizen
+
+```
+stow kitty
+```
+deze conf file wordt hier geplaatst
+```
+nano ~/.config/kitty/kitty.conf
+```
+
+in deze file heb ik deze regel toegevoegd, om het transparent te maken zodat je je background kan zien:
+```
+backgroun_opacity 0.9
+```
+
+in deze file:
+```
+nano ~/.config/kitty/current-theme.conf
+```
+hier kan je allen kleuren van de kitty terminal aanpassen
+
+
+## Terminal prompt
+[`Starship`](https://starship.rs/) is een snelle, minimalistische en volledig configureerbare prompt voor je shell, met ondersteuning voor vele programmeertalen en tools.
+
+download starship:
+```
+yay -Sy starship
+```
+
+gebruik `stow` om starship en zsh file te importeren:
+```
+cd ~/.dotfiles
+```
+```
+stow starship
+```
+nu hebben we deze file
+```
+nano ~/.config/starship.toml
+```
+
+nu moeten we ervoor zorgen dat deze code uitgevoerd wordt:
+```
+nano ~/.bashrc
+```
+
+voeg boveaan deze regel toe, dit zorgt ervoor dat starship init wordt:
+```
+eval "$(starship init bash)"
+```
+
+als je nu deze command uitvoert dan zal starship je prompt tonen
+```
+source ~/.bashrc
+```
+
+
+_**dit is een meer [uitgebreide starship setup](https://www.youtube.com/watch?v=ZDV4edcaXSY&t=410s) hiervan komt later nog een wiki samenvatting**_
 
 
 
