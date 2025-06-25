@@ -114,7 +114,61 @@ deze stappen, download tool naar toevoegen in hyprland.conf, kan je voor elke to
 op [Hypr Ecosystem](https://wiki.hypr.land/Hypr-Ecosystem/) kan je makkelijk de preffered tools vinden voor hyprland
 
 
-## lockscreen
+## Hyprlock
+[`Hyprlock`](https://wiki.hypr.land/Hypr-Ecosystem/hyprlock/) is een eenvoudige en customizable lockscreen-tool voor Wayland, speciaal ontworpen voor Hyprland.
+
+download hyprlock:
+```
+yay -S hyprlock
+```
+
+nu kunnen we een config file maken voor hyprlock
+```
+touch ~/.config/hypr/hyprlock.conf
+```
+
+in deze file plaats ik de example code [van deze pagina](https://wiki.hypr.land/Hypr-Ecosystem/hyprlock/) voor background en input field:
+```
+background {
+    monitor =
+    color = rgba(25, 20, 20, 1.0)
+    blur_passes = 2
+}
+
+input-field {
+    monitor =
+    size = 20%, 5%
+    outline_thickness = 3
+    inner_color = rgba(0, 0, 0, 0.0) # no fill
+
+    outer_color = rgba(33ccffee) rgba(00ff99ee) 45deg
+    check_color=rgba(00ff99ee) rgba(ff6633ee) 120deg
+    fail_color=rgba(ff6633ee) rgba(ff0066ee) 40deg
+
+    font_color = rgb(143, 143, 143)
+    fade_on_empty = false
+    rounding = 15
+
+    position = 0, -20
+    halign = center
+    valign = center
+}
+```
+
+nu kunnen we in `~/.config/hypr/hyprland.conf` een key bind maken om de hyprlock te activeren, ingeval je van je laptop weg loopt.
+bij KEYBINDINGS:
+```
+bind = $SUPER_SHIFT, l, exec, hyprlock
+```
+je kan je screen nu locken met: `shift + SUPER + L`
+
+
+
+## Hypridle
+[`Hypridle`](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/) is een lichte en customizable idle daemon voor Wayland, bedoeld om automatisch acties uit te voeren (zoals vergrendelen of slapen) na inactiviteit in Hyprland.
+
+
+
 
 
 
