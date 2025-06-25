@@ -5,6 +5,9 @@
 - [Telescope](# )
 - [Treesitter](# )
 <br>
+<br>
+
+
 ## The init.lua file
 
 ## Lazy.vim
