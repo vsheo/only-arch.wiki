@@ -210,3 +210,15 @@ exec-once = waybar
 
 
 als we nu opstarten dan is waytbar vanzelf aan
+
+
+## Touchpad scroll
+als je op windows met 2 fingers naar beneden gaat op de trackpan, dan scroll je naar boven.
+
+in hyprland is dat omgekeerd
+dat kunnen we hier aanpassen:
+```
+nano ~/.config/hypr/hyprland.conf
+```
+Bij input staat er trackpad
+verander daar `natural_scroll` naar true
