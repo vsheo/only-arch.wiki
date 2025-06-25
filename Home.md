@@ -16,4 +16,6 @@ dingen die ik in de iso wil hebben
 
 links naar wiki's:
 - [arch download & setup](https://github.com/vsheo/only-arch/wiki/arch-download-&-setup) 
-- hyprland setup
+- [hyprland basic setup](https://github.com/vsheo/only-arch/wiki/Hyprland--basic-setup)
+- [hyprland tools](https://github.com/vsheo/only-arch/wiki/Hyprland-tools)
+- [hypr tools customization](https://github.com/vsheo/only-arch/wiki/Hypr-tools-visual-customization)
