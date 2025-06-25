@@ -1,5 +1,5 @@
 # NEOVIM IDE setup
-- [The init.lua file](#The-init-lua-file)
+- [The init.lua file](#the-initlua-file)
 - [Lazy.vim](# )
 - [Color scheme](# )
 - [Telescope](# )
