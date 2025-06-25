@@ -159,10 +159,87 @@ als we kitty sluiten en opnieuw opstarten dan zien we de nieuwe font
 
 
 
-
-
-
 _**dit is een meer [uitgebreide starship setup](https://www.youtube.com/watch?v=ZDV4edcaXSY&t=410s) hiervan komt later nog een wiki samenvatting**_
+
+
+## Waybar
+als we naar onze `~`/dotfiles` gaan en dit uitvoeren:
+```
+ls -latr
+```
+dan zien we dat we al een waybar config hebben
+
+we hebben nu de basic config voor waybar, die we van internet hebben gekopieerd.
+deze kunnen we nu helemaal weg halen:
+```
+killall waybar
+```
+```
+rm ~/.config/waybar/*
+```
+
+daarna kunnen we de nieuwe config importeren:
+```
+stow waybar
+```
+
+als we naar waybar gaan:
+```
+cd ~/.config/waybar
+```
+en kijken wat daarin zit:
+```
+ls -latr
+```
+dan zien we nu dat onze waybar gestyled is met CSS
+
+restart waybar:
+```
+waybar
+```
+
+in deze file stellen we allesvan waybar in:
+```
+nano ~/.config/waybar/config.jsonc
+```
+bovenaan de file kan je aangeven wat er te zien is
+- modules-left: wat je aan de linkerkant wilt hebben
+- modules-center: wat je in het midden wilt hebben
+- modules-right: wat je aan de rechterkant wil hebben
+
+in de mocha CSS file kan je de kleuren aanpassen voor waybar
+```
+nano ~/.config/waybar/mocha.css
+```
+
+meer over waybar
+- [Waybar github](https://github.com/Alexays/Waybar)
+- [catppuccin for waybar](https://github.com/catppuccin/waybar)
+
+
+## Theme GTK apps
+Wij hebben Hyprland op GNOME gebouwd. GNOME gebruikt GTK voor de grafische interface van zijn applicaties, en met GTK kunnen we de stijl, thema's en het gedrag van deze applicaties aanpassen.
+
+dit kunnen we doen met: `nwg-look`
+
+download:
+```
+yay -S nwg-look
+```
+
+arch heeft al een [AUR port voor GTK](https://aur.archlinux.org/packages/catppuccin-gtk-theme-mocha):
+```
+yay -Sy catppuccin-gtk-theme-mocha
+```
+
+als we onze laucher open maken (wofi)
+en zoeken naar `nwg-look`
+
+dan komt: `GTK settings` tevoorschijn.
+als we dat openen kunnen we de themes voor alle GTK apps aanpassen
+
+
+## Wofi
 
 
 
