@@ -129,6 +129,38 @@ als je nu deze command uitvoert dan zal starship je prompt tonen
 source ~/.bashrc
 ```
 
+als je de terminal sluit en opnieuw opent dan zullen de font sizes kleiner zijn
+
+de font zelf ziet er nog raar uit omdat starship gemaakt was om te werken met nerd font.
+Die kunnen w zo downloaden:
+```
+yay -S ttf-cascadia-code-nerd
+```
+
+met deze command kan je alle cascadia fonts ophalen
+```
+fc-list | grep Cas
+```
+hier kan je 1 kiezen die je wilt gebruiken.
+
+ik zal deze kiezen: `Caskaydia Cove Nerd Font`
+
+in de conf file voor kitty kunnen we die nu toevoegen:
+```
+nano ~/.config/kitty/kitty.conf
+```
+
+hierkunnen we de `font_family` regel aanpassen naar:
+```
+font_family Caskaydia Cove Nerd Font
+```
+
+als we kitty sluiten en opnieuw opstarten dan zien we de nieuwe font
+
+
+
+
+
 
 _**dit is een meer [uitgebreide starship setup](https://www.youtube.com/watch?v=ZDV4edcaXSY&t=410s) hiervan komt later nog een wiki samenvatting**_
 
