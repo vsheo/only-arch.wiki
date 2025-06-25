@@ -69,6 +69,13 @@ hyprpaper &
 ```
 de `&` xorgt ervoor dat het activce blijft ookal stop je het met `ctrl + c` in de terminal
 
+voeg hyprpaper toe aan AUTOSTART in `hyprland.conf`
+```
+nano ~/.config/hypr/hyprland.conf
+```
+```
+exec-once = waybar & swaync & hypridle & hyprpaper
+```
 
 
 ## Terminal background
