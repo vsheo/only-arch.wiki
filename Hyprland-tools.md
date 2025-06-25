@@ -85,14 +85,36 @@ als we nu een screenshot maken, dan zien we vanzelf een notification
 
 
 ## Run tools on start up & keybind tools
+### Run tools on start
+in `~/.config/hypr/hyprland.conf` kunnen we nu naar `AUTOSTART` gaan.
+hier hadden we deze regel toegevoegd voor `waybar`
+```
+exec-once = waybar
+```
+dit kunnen we nu veranderen naar:
+```
+exec-once = waybar & swaync
+```
+zodat swaync automatisch opstart
+
+### keybind tools
+Bij KEYBINDINGS kunnen we nu een nieuwe bind maken voor screenshots.
+deze bind zorgt ervoor dat je de print key kan klikken om ee screenshot te maken van een hele window:
+```
+bind = , PRINT, exec, hyprshot -m window
+```
+ik heb geen print key op mn mac dus ik zet van mij op:
+```
+bind = $mainMod, S, exec, hyprshot -m region
+```
+region maakt alleen een screenshot van de selected area
+
+deze stappen, download tool naar toevoegen in hyprland.conf, kan je voor elke tool nemen om het toe te voegen aan je hyprland setup.
+
+op [Hypr Ecosystem](https://wiki.hypr.land/Hypr-Ecosystem/) kan je makkelijk de preffered tools vinden voor hyprland
 
 
-
-
-
-
-
-
+## lockscreen
 
 
 
