@@ -4,35 +4,6 @@
 - [Color scheme](#Color-scheme)
 - [Telescope](#Telescope)
 - [Treesitter](#Treesitter)
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 
 
 ## The init.lua file
