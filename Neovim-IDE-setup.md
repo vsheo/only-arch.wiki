@@ -4,7 +4,52 @@
 - [Color scheme](# )
 - [Telescope](# )
 - [Treesitter](# )
+llllllllllllllll
+l
+l
+l
+ll
+l
+l
+l
 
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+ll
+
+l
 ## The init.lua file
 
 ## Lazy.vim
