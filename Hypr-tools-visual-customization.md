@@ -240,6 +240,45 @@ als we dat openen kunnen we de themes voor alle GTK apps aanpassen
 
 
 ## Wofi
+Wofi onze application launcher kunnen we ook customizen
+in de `dotfiles` uit de github repo is er al een conf file hiervoor
+```
+stow wofi
+```
+in deze file hebben we nu styles voor wofi:
+```
+nano ~/.config/wofi/styles.css
+```
+
+als het goed is zie je nu een ander theme als je wofi opent
+
+
+## Hyprlock
+voor de lockscreen hebben we al een conf file. deze was ook een example versie van het internet.
+deze kunnen we nu weg halen:
+```
+rm ~/.config/hypr/hyprlock.conf
+```
+en de nieuwe importeren:
+```
+cd ~/.dotfiles
+```
+```
+stow hyprlock
+```
+deze kan je verder aanpassen in:
+```
+nano ~/.config/hypr/hyprlock.conf
+```
+deze conf maakt gebruik van een ander conf file die we ook uit dotfiles kunnen importeren
+```
+stow hyprmocha
+```
+hyprmocha is een file that defines colors, die andere hyprland tools kunnen gebruiken.
+dit zet deze tools in de catppuccin mocha theme
+```
+nano ~/.config/hypr/mocha.conf
+```
 
 
 
