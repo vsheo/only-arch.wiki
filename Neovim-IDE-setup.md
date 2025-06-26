@@ -144,7 +144,7 @@ voeg daarvoor deze regel toe (onder require("lazy")):
 require("lazy").setup(plugins, opts)
 
 local builtin = require("telescope.builtin")
-vim.keymap.set('n', '<C-p>", builtin.find_files, {})
+vim.keymap.set('n', '<C-p>', builtin.find_files, {})
 ```
 <C-p>: ctrl + p
 om telescope te gebruiken om naar files te zoeken
@@ -155,8 +155,8 @@ we kunnen nu ook live grep toevoegen:
 require("lazy").setup(plugins, opts)
 
 local builtin = require("telescope.builtin")
-vim.keymap.set('n', '<C-p>", builtin.find_files, {})
-vim.keymap.set('n', '<leader>fg", builtin.live_grep, {})
+vim.keymap.set('n', '<C-p>', builtin.find_files, {})
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
 ```
 <leader>fg: deze moeten we nog instellen
 
@@ -197,8 +197,8 @@ Daarna:
 require("lazy").setup(plugins, opts)
 
 local builtin = require("telescope.builtin")
-vim.keymap.set('n', '<C-p>", builtin.find_files, {})
-vim.keymap.set('n', '<leader>fg", builtin.live_grep, {})
+vim.keymap.set('n', '<C-p>', builtin.find_files, {})
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
 
 local config = require("nvim-treesitter.configs")
 config.setup({
@@ -255,8 +255,8 @@ local opts = {}
 require("lazy").setup(plugins, opts)
 
 local builtin = require("telescope.builtin")
-vim.keymap.set('n', '<C-p>", builtin.find_files, {})
-vim.keymap.set('n', '<leader>fg", builtin.live_grep, {})
+vim.keymap.set('n', '<C-p>', builtin.find_files, {})
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
 
 local config = require("nvim-treesitter.configs")
 config.setup({
