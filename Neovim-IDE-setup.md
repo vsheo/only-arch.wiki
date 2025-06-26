@@ -33,7 +33,7 @@ nvim zorgt vanzelf ervoor dat de file gemaakt wordt.
 save deze file met `:w + enter` (write)
 
 in `init.lua` schijven we:
-```
+```lua
 vim.cmd("set expandtab")
 vim.cmd("set tabstop=4")
 vim.cmd("set softtabstop=4")
@@ -101,7 +101,7 @@ Hiermee kunnen we terug naar onze `init.lua` file gaan, en deze regel toevoegen 
 Dit zorgt ervoor dat catppuccin gedownload wordt:
 ```lua
 local plugins = {
-    "catppuccin/nvim", name = "catppuccin", priority = 1000
+    {"catppuccin/nvim", name = "catppuccin", priority = 1000}
 }
 ```
 we moeten nu ervoor zorgen dat neovim de catppuccin kleuren gebruikt:
@@ -117,17 +117,117 @@ write `:w` en quit `:q` en open de file opnieuw, nu zou je de catppuccin kleuren
 ## Telescope
 [`Telescope.nvim`](https://github.com/nvim-telescope/telescope.nvim) Telescope is een extendable fuzzy finder voor lists. Gebouwd op de nieuwste geweldige functies van de Neovim-core. Telescope draait om modulariteit, waardoor het makkelijk aan te passen is.
 
+Bij [instalatie](https://github.com/nvim-telescope/telescope.nvim#installation) is er ook eentje speciaal voor lazy.nvim
+```lua
+    {
+    'nvim-telescope/telescope.nvim', tag = '0.1.8',
+-- or                              , branch = '0.1.x',
+      dependencies = { 'nvim-lua/plenary.nvim' }
+    }
+```
+dit kunnen we toevoegen aan onze plugins
+```lua
+local plugins = {
+    {"catppuccin/nvim", name = "catppuccin", priority = 1000},
+    {
+        'nvim-telescope/telescope.nvim', tag = '0.1.8',
+        dependencies = { 'nvim-lua/plenary.nvim' }
+    }
+}
+```
+als je neovim sluit en opnieuw open maakt (door een file te openen) dan zal het telescope instaleren
+
+nu is het geinstaleerd maar we kunnen het nog niet gebruiken omdat het nog initialized moet worden:
+
+voeg daarvoor deze regel toe (onder require("lazy")):
+```lua
+require("lazy").setup(plugins, opts)
+
+local builtin = require("telescope.builtin")
+vim.keymap.set('n', '<C-p>", builtin.find_files, {})
+```
+<C-p>: ctrl + p
+om telescope te gebruiken om naar files te zoeken
 
 
+we kunnen nu ook live grep toevoegen:
+```
+require("lazy").setup(plugins, opts)
 
+local builtin = require("telescope.builtin")
+vim.keymap.set('n', '<C-p>", builtin.find_files, {})
+vim.keymap.set('n', '<leader>fg", builtin.live_grep, {})
+```
+<leader>fg: deze moeten we nog instellen
 
+bovenaan de file, onder de vim.cmd commands:
+```lua
+vim.g.mapleader = " "
+```
+dit zet `<leader>fg` op spatie
 
+`:source %` deze file
 
+nu als je `space` > `f` > `g`
+na elkaar indrukt dan open je live grep
 
+- find_files: Zoekt bestanden
+- live_grep: Zoekt tekst in bestanden, maar door alle bestanden in je map
 
-
-
+dit zijn 2 functies van telescope er zijn veel meer
 
 
 
 ## Treesitter
+[Treesitter](https://github.com/nvim-treesitter/nvim-treesitter) zorgt ervoor dat Neovim de structuur van je code begrijpt, wat leidt tot betere syntax highlighting, slim navigeren, en krachtige code-analyse
+
+[hier](https://github.com/nvim-treesitter/nvim-treesitter#installation) staat hoe we treesitter kunne downloaden voor lazy.nvim
+```lua
+local plugins = {
+    {"catppuccin/nvim", name = "catppuccin", priority = 1000},
+    {
+        'nvim-telescope/telescope.nvim', tag = '0.1.8',
+        dependencies = { 'nvim-lua/plenary.nvim' }
+    },
+    {"nvim-treesitter/nvim-treesitter", branch = 'master', lazy = false, build = ":TSUpdate"}
+}
+```
+Daarna:
+```lua
+require("lazy").setup(plugins, opts)
+
+local builtin = require("telescope.builtin")
+vim.keymap.set('n', '<C-p>", builtin.find_files, {})
+vim.keymap.set('n', '<leader>fg", builtin.live_grep, {})
+
+local config = require("nvim-treesitter.configs")
+config.setup({
+    ensure_installed = {"lua", "javascript"},
+    highlight = {enable = true},
+    indent = {enable = true}
+})
+```
+ensure_installed: zorgt ervoor dat de parser voor deze programeer talen geinstaleerd is<br>
+hier kan je al je programeer talen aangeven.
+
+en ook zeggen wat je treesitter wilt laten doen.<br>
+hier geven we aan dat we indents en highlight willen hebben
+
+`:source %`
+save en sluit de file, als je neovim opent dan is treesitter active
+
+
+
+final init.lua:
+```lua
+vim.cmd("set expandtab")
+vim.cmd("set tabstop=4")
+vim.cmd("set softtabstop=4")
+vim.cmd("set shiftwidth=4")
+```
+
+
+
+
+
+
