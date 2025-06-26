@@ -25,6 +25,7 @@ Essentials (in order):
 Terminal
 - [Neovim IDE setup](https://github.com/vsheo/only-arch/wiki/Neovim-IDE-setup)
 
+- [Neovim commands](https://github.com/vsheo/only-arch/wiki/neovim-&-lazy.nvim-commands)
 
 
 
