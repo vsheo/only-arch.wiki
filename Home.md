@@ -25,7 +25,7 @@ Essentials (in order):
 Terminal
 - [Neovim IDE basic setup](https://github.com/vsheo/only-arch/wiki/Neovim-IDE-setup)
 - [Modularized neovim setup](https://github.com/vsheo/only-arch/wiki/Modularized-neovim-setup)
-
+- [LSP in Neovim](https://github.com/vsheo/only-arch/wiki/LSP-in-Neovim#nvim-lsp-config)
 
 
 
