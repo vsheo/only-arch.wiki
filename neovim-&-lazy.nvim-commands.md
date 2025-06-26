@@ -1,6 +1,6 @@
 # neovim & lazy.nvim commands
 - [Neovim commands](#Neovimcommands)
-- [lazy.nvim commands](#lazynvim commands)
+- [lazy.nvim commands](#lazynvim-commands)
 
 
 
