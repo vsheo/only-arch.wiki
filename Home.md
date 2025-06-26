@@ -23,7 +23,8 @@ Essentials (in order):
 - [hypr tools customization](https://github.com/vsheo/only-arch/wiki/Hypr-tools-visual-customization)
 
 Terminal
-- [Neovim IDE setup](https://github.com/vsheo/only-arch/wiki/Neovim-IDE-setup)
+- [Neovim IDE basic setup](https://github.com/vsheo/only-arch/wiki/Neovim-IDE-setup)
+- [More in depth neovim setup](https://github.com/vsheo/only-arch/wiki/More-in-depth-neovim-setup)
 
 - [Neovim commands](https://github.com/vsheo/only-arch/wiki/neovim-&-lazy.nvim-commands)
 
@@ -32,3 +33,5 @@ Terminal
 
 future wiki's
 - [code from anywhere](https://www.youtube.com/watch?v=ZqfrtoqAGWs)
+- Neovim auto complete
+- github dotfiles repo (for stow)
