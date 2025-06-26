@@ -93,25 +93,41 @@ het maakt nu gebruik van de standaard color scheme, die niet past bij de rest va
 
 
 ## Color scheme
+voor de kleuren zullen we gebruik maken van [catppuccin voor neovim](https://github.com/catppuccin/nvim)
 
+Bij [instalation](https://github.com/catppuccin/nvim#installation) hebben ze zelfs een section voor lazy.nvim
 
+Hiermee kunnen we terug naar onze `init.lua` file gaan, en deze regel toevoegen aan `local plugins`.
+Dit zorgt ervoor dat catppuccin gedownload wordt:
+```lua
+local plugins = {
+    "catppuccin/nvim", name = "catppuccin", priority = 1000
+}
+```
+we moeten nu ervoor zorgen dat neovim de catppuccin kleuren gebruikt:
+```
+require("catppuccin").setup()
+vim.cmd.colorscheme "catppuccin"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
+write `:w` en quit `:q` en open de file opnieuw, nu zou je de catppuccin kleuren moeten zien in neovim
 
 
 
 ## Telescope
+[`Telescope.nvim`](https://github.com/nvim-telescope/telescope.nvim) Telescope is een extendable fuzzy finder voor lists. Gebouwd op de nieuwste geweldige functies van de Neovim-core. Telescope draait om modulariteit, waardoor het makkelijk aan te passen is.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Treesitter
