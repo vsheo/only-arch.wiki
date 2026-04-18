@@ -29,7 +29,7 @@ cat > kickstart.cfg << 'EOFKICKSTART'
 # 27 browser containers (Chrome, Firefox, Edge)
 # Versies 2021–2025
 #===============================================
- 
+
 # Basisinstellingen
 lang en_US.UTF-8
 keyboard --xlayouts='us','nl'
@@ -37,21 +37,30 @@ timezone Europe/Amsterdam --utc
 rootpw --lock
 selinux --enforcing
 firewall --enabled --port=7001-7009:tcp,7101-7109:tcp,7201-7209:tcp,4401-4409:tcp,4501-4509:tcp,4601-4609:tcp
- 
+
 # Netwerk
 network --bootproto=dhcp --device=link --activate --hostname=browserlab
- 
+
 # Gebruiker aanmaken (wijzig wachtwoord naar wens)
 user --name=user --groups=wheel --password=browserlab --plaintext
- 
-# Schijfconfiguratie — wist de hele schijf
-zerombr
-clearpart --all --initlabel
-autopart --type=btrfs
- 
-# Bootloader
-bootloader --append="rhgb quiet"
- 
+
+
+# -----Schijfconfiguratie — wist de hele schijf
+# zerombr
+# clearpart --all --initlabel
+# autopart --type=btrfs
+# bootloader --append="rhgb quiet"
+# -----Schijfconfiguratie — wist de hele schijf
+
+
+# -----NIET de hele schijf wissen — dual boot met Arch
+clearpart --none
+part / --onpart=/dev/nvme0n1p4 --fstype=btrfs
+part /boot/efi --onpart=/dev/nvme0n1p1 --noformat
+bootloader --append="rhgb quiet" --location=none
+# -----NIET de hele schijf wissen — dual boot met Arch
+
+
 # Packages
 %packages
 @core
@@ -108,12 +117,12 @@ woff2
 gstreamer1-libav
 gstreamer1-plugins-bad-free
 %end
- 
+
 # Post-installatie script (draait als root na installatie)
 %post --log=/root/kickstart-post.log
- 
+
 echo "=== Browser Test Lab — Post-install gestart ==="
- 
+
 #-----------------------------------------------
 # 1. Automatische updates uitzetten (Fedora 43)
 #-----------------------------------------------
@@ -121,7 +130,7 @@ echo "=== Browser Test Lab — Post-install gestart ==="
 systemctl mask dnf-automatic-install.timer 2>/dev/null || true
 systemctl disable packagekit 2>/dev/null || true
 systemctl mask packagekit || true
- 
+
 # GNOME Software updates uitzetten
 mkdir -p /etc/dconf/db/local.d
 cat > /etc/dconf/db/local.d/00-no-updates << 'DCONFEOF'
@@ -130,22 +139,22 @@ download-updates=false
 allow-updates=false
 DCONFEOF
 dconf update || true
- 
+
 #-----------------------------------------------
 # 2. Docker installeren (dnf5 syntax)
 #-----------------------------------------------
 dnf config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo
 dnf install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
- 
+
 systemctl enable docker
 usermod -aG docker user
- 
+
 #-----------------------------------------------
 # 3. Libvirt/KVM inschakelen
 #-----------------------------------------------
 systemctl enable libvirtd
 usermod -aG libvirt user
- 
+
 #-----------------------------------------------
 # 4. Swap file aanmaken
 #-----------------------------------------------
@@ -154,16 +163,16 @@ chmod 600 /swapfile
 mkswap /swapfile
 swapon /swapfile
 echo '/swapfile none swap sw 0 0' >> /etc/fstab
- 
+
 #-----------------------------------------------
 # 5. Docker Compose bestand klaarzetten
 #-----------------------------------------------
 mkdir -p /home/user/browser-lab
 cat > /home/user/browser-lab/docker-compose.yml << 'INNEREOF'
 services:
- 
+
   # ===================== CHROME =====================
- 
+
   chrome-96:
     image: selenium/standalone-chrome:4.1.0-20211209
     container_name: chrome-96
@@ -177,7 +186,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2021", "all"]
- 
+
   chrome-98:
     image: selenium/standalone-chrome:4.1.2-20220217
     container_name: chrome-98
@@ -191,7 +200,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2022", "all"]
- 
+
   chrome-108:
     image: selenium/standalone-chrome:4.7.2-20221219
     container_name: chrome-108
@@ -205,7 +214,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2022", "all"]
- 
+
   chrome-109:
     image: selenium/standalone-chrome:4.8.0-20230131
     container_name: chrome-109
@@ -219,7 +228,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2023", "all"]
- 
+
   chrome-119:
     image: selenium/standalone-chrome:4.15.0-20231129
     container_name: chrome-119
@@ -233,7 +242,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2023", "all"]
- 
+
   chrome-121:
     image: selenium/standalone-chrome:4.17.0-20240123
     container_name: chrome-121
@@ -247,7 +256,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2024", "all"]
- 
+
   chrome-130:
     image: selenium/standalone-chrome:4.25.0-20241010
     container_name: chrome-130
@@ -261,7 +270,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2024", "all"]
- 
+
   chrome-132:
     image: selenium/standalone-chrome:4.28.1-20250202
     container_name: chrome-132
@@ -275,7 +284,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2025", "all"]
- 
+
   chrome-140:
     image: selenium/standalone-chrome:4.36.0-20251001
     container_name: chrome-140
@@ -289,9 +298,9 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["chrome", "2025", "all"]
- 
+
   # ===================== FIREFOX =====================
- 
+
   firefox-95:
     image: selenium/standalone-firefox:4.1.0-20211209
     container_name: firefox-95
@@ -305,7 +314,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2021", "all"]
- 
+
   firefox-97:
     image: selenium/standalone-firefox:4.1.2-20220217
     container_name: firefox-97
@@ -319,7 +328,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2022", "all"]
- 
+
   firefox-107:
     image: selenium/standalone-firefox:4.7.2-20221219
     container_name: firefox-107
@@ -333,7 +342,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2022", "all"]
- 
+
   firefox-109:
     image: selenium/standalone-firefox:4.8.0-20230131
     container_name: firefox-109
@@ -347,7 +356,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2023", "all"]
- 
+
   firefox-120:
     image: selenium/standalone-firefox:4.15.0-20231129
     container_name: firefox-120
@@ -361,7 +370,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2023", "all"]
- 
+
   firefox-122:
     image: selenium/standalone-firefox:4.17.0-20240123
     container_name: firefox-122
@@ -375,7 +384,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2024", "all"]
- 
+
   firefox-131:
     image: selenium/standalone-firefox:4.25.0-20241010
     container_name: firefox-131
@@ -389,7 +398,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2024", "all"]
- 
+
   firefox-134:
     image: selenium/standalone-firefox:4.28.1-20250202
     container_name: firefox-134
@@ -403,7 +412,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2025", "all"]
- 
+
   firefox-143:
     image: selenium/standalone-firefox:4.36.0-20251001
     container_name: firefox-143
@@ -417,9 +426,9 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["firefox", "2025", "all"]
- 
+
   # ===================== EDGE =====================
- 
+
   edge-96:
     image: selenium/standalone-edge:4.1.0-20211209
     container_name: edge-96
@@ -433,7 +442,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2021", "all"]
- 
+
   edge-98:
     image: selenium/standalone-edge:4.1.2-20220217
     container_name: edge-98
@@ -447,7 +456,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2022", "all"]
- 
+
   edge-108:
     image: selenium/standalone-edge:4.7.2-20221219
     container_name: edge-108
@@ -461,7 +470,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2022", "all"]
- 
+
   edge-109:
     image: selenium/standalone-edge:4.8.0-20230131
     container_name: edge-109
@@ -475,7 +484,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2023", "all"]
- 
+
   edge-119:
     image: selenium/standalone-edge:4.15.0-20231129
     container_name: edge-119
@@ -489,7 +498,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2023", "all"]
- 
+
   edge-121:
     image: selenium/standalone-edge:4.17.0-20240123
     container_name: edge-121
@@ -503,7 +512,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2024", "all"]
- 
+
   edge-130:
     image: selenium/standalone-edge:4.25.0-20241010
     container_name: edge-130
@@ -517,7 +526,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2024", "all"]
- 
+
   edge-132:
     image: selenium/standalone-edge:4.28.1-20250202
     container_name: edge-132
@@ -531,7 +540,7 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2025", "all"]
- 
+
   edge-140:
     image: selenium/standalone-edge:4.36.0-20251001
     container_name: edge-140
@@ -545,9 +554,9 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2025", "all"]
- 
+
 INNEREOF
- 
+
 #-----------------------------------------------
 # 6. Lab management script
 #-----------------------------------------------
@@ -555,7 +564,7 @@ cat > /home/user/browser-lab/lab.sh << 'LABEOF'
 #!/bin/bash
 IP=$(hostname -I | awk '{print $1}')
 LABDIR=~/browser-lab
- 
+
 case "$1" in
   start)
     PROFILE="${2:-all}"
@@ -629,14 +638,14 @@ case "$1" in
     ;;
 esac
 LABEOF
- 
+
 chmod +x /home/user/browser-lab/lab.sh
- 
+
 #-----------------------------------------------
 # 7. Bash alias toevoegen
 #-----------------------------------------------
 echo 'alias lab="~/browser-lab/lab.sh"' >> /home/user/.bashrc
- 
+
 #-----------------------------------------------
 # 8. First-boot script: Docker images pullen
 #    Let op: 27 images, dit duurt 20-40 minuten
@@ -647,7 +656,7 @@ Description=Browser Lab — Pull Docker images on first boot
 After=docker.service network-online.target
 Wants=network-online.target
 ConditionPathExists=!/home/user/.browserlab-installed
- 
+
 [Service]
 Type=oneshot
 User=root
@@ -664,13 +673,13 @@ ExecStart=/bin/bash -c '\
   echo "Browser Lab is klaar! Alle 27 images gedownload."'
 RemainAfterExit=yes
 TimeoutStartSec=3600
- 
+
 [Install]
 WantedBy=multi-user.target
 SERVICEEOF
- 
+
 systemctl enable browserlab-firstboot.service
- 
+
 #-----------------------------------------------
 # 9. Playwright installeren
 #    WebKit werkt NIET op Fedora 43 (Ubuntu-only)
@@ -682,20 +691,25 @@ sudo -u user npm init -y
 sudo -u user npm install playwright
 # Zonder --with-deps (dat gebruikt apt-get, werkt niet op Fedora)
 sudo -u user npx playwright install chromium firefox webkit
- 
+
 #-----------------------------------------------
 # 10. Bestands-eigenaarschap fixen
 #-----------------------------------------------
 chown -R user:user /home/user/
- 
+
 echo "=== Browser Test Lab — Post-install voltooid ==="
- 
+
 %end
- 
+
 # Herstart na installatie
 reboot
  
 EOFKICKSTART
+```
+
+Voor Dual boot via de eerste Fedora browser lab toevoegen aan grub:  
+```
+sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
  
 ---
