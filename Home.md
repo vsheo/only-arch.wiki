@@ -29,7 +29,7 @@ Terminal
 
 
 Browser testing lab
-- Browser testing lab ‐ local computer
+- [Browser testing lab ‐ local computer](https://github.com/vsheo/only-arch/wiki/Browser-testing-lab-%E2%80%90-local-computer)
 - [Fase 1 Browser Test Lab — Volledige Tutorial](https://github.com/vsheo/only-arch/wiki/VMware-Browser-Test-Lab-%E2%80%94-Volledige-Tutorial)
 
 
