@@ -29,7 +29,7 @@ Terminal
 
 
 Browser testing lab
-- [Browser Testing Lab — Setup Guide](https://github.com/vsheo/only-arch/wiki/Browser-test-lab-%E2%80%90-docker-yml)
+- Browser testing lab ‐ local computer
 - [Fase 1 Browser Test Lab — Volledige Tutorial](https://github.com/vsheo/only-arch/wiki/VMware-Browser-Test-Lab-%E2%80%94-Volledige-Tutorial)
 
 
