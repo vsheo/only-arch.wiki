@@ -31,7 +31,7 @@ Terminal
 Browser testing lab
 - [Browser testing lab ‐ local computer](https://github.com/vsheo/only-arch/wiki/Browser-testing-lab-%E2%80%90-local-computer)
 - [Fase 1: Browser Testing Lab — VM Setup & Configuratie](https://github.com/vsheo/only-arch/wiki/Fase-1:-Browser-Testing-Lab-%E2%80%94-VM-Setup-&-Configuratie)
-- Fase 2: Browser Testing Lab — Kickstart installer
+- [Fase 2: Browser Testing Lab — Kickstart installer](https://github.com/vsheo/only-arch/wiki/Fase-2:-Browser-Testing-Lab-%E2%80%94-Kickstart-installer)
 
 future wiki's
 - [Neovim commands](https://github.com/vsheo/only-arch/wiki/neovim-&-lazy.nvim-commands)
