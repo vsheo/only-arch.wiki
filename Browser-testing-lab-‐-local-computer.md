@@ -1,28 +1,52 @@
-# Browser Testing Lab — Setup Guide
+# Browser Test Lab — Linux Laptop Setup
  
-> Fedora 43 VM met Chrome, Firefox en Edge (2021–2025).
-Toegang via noVNC in je browser.
+Chrome, Firefox en Edge (2021–2025) via Docker containers.
+Toegang via noVNC in je browser. Werkt op Fedora, Ubuntu, Debian en andere Linux distro's.
  
 ---
  
 ## Stap 1 — Docker installeren
  
+### Fedora (38+)
+ 
 ```bash
-# Docker repo toevoegen (Fedora 43 / dnf5 syntax)
+sudo dnf -y install dnf-plugins-core
+ 
+# Fedora 43+ (dnf5):
 sudo dnf config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo
  
-# Docker installeren
+# Fedora 42 en ouder (dnf4):
+# sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+ 
 sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+```
  
-# Starten en inschakelen
+### Ubuntu / Debian
+ 
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+ 
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
+  https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+ 
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+```
+ 
+### Docker starten en gebruiker toevoegen
+ 
+```bash
 sudo systemctl enable --now docker
- 
-# Gebruiker toevoegen aan docker groep
-sudo usermod -aG docker user
+sudo usermod -aG docker $USER
 newgrp docker
 ```
  
-Test of Docker werkt (in de nieuwe shell na `newgrp`):
+Test (in de nieuwe shell na `newgrp`):
  
 ```bash
 docker run hello-world
@@ -30,43 +54,21 @@ docker run hello-world
  
 ---
  
-## Stap 2 — Mapstructuur aanmaken
+## Stap 2 — Browser lab opzetten
  
 ```bash
 mkdir -p ~/browser-lab
 cd ~/browser-lab
 ```
  
----
- 
-## Stap 3 — docker-compose.yml aanmaken
+### docker-compose.yml aanmaken
  
 ```bash
-cat > ~/browser-lab/docker-compose.yml << 'EOF'
-# ============================================================
-# Browser Testing Lab — 2021-2025 Coverage
-# Chrome, Firefox, Edge — eerste en laatste versie per jaar
-# ============================================================
-#
-# BELANGRIJK:
-# - Dit zijn 30 containers, start er NOOIT alle tegelijk!
-#   Met 4GB RAM kun je ~3-4 tegelijk draaien.
-# - Gebruik: docker compose up chrome-96 firefox-95 edge-96
-# - Opera is NIET beschikbaar (Selenium image deprecated sinds 2021)
-# - Vroeg 2021 (Chrome 88) valt vóór Selenium 4, daarom
-#   beginnen we bij eind 2021 (Chrome 96).
-#
-# noVNC poorten:
-#   Chrome:  7001-7010
-#   Firefox: 7101-7110
-#   Edge:    7201-7210
-# ============================================================
- 
+cat > ~/browser-lab/docker-compose.yml << 'EOFCOMPOSE'
 services:
  
   # ===================== CHROME =====================
  
-  # --- 2021 (eind) ---
   chrome-96:
     image: selenium/standalone-chrome:4.1.0-20211209
     container_name: chrome-96
@@ -81,7 +83,6 @@ services:
     restart: unless-stopped
     profiles: ["chrome", "2021", "all"]
  
-  # --- 2022 ---
   chrome-98:
     image: selenium/standalone-chrome:4.1.2-20220217
     container_name: chrome-98
@@ -110,7 +111,6 @@ services:
     restart: unless-stopped
     profiles: ["chrome", "2022", "all"]
  
-  # --- 2023 ---
   chrome-109:
     image: selenium/standalone-chrome:4.8.0-20230131
     container_name: chrome-109
@@ -139,7 +139,6 @@ services:
     restart: unless-stopped
     profiles: ["chrome", "2023", "all"]
  
-  # --- 2024 ---
   chrome-121:
     image: selenium/standalone-chrome:4.17.0-20240123
     container_name: chrome-121
@@ -168,7 +167,6 @@ services:
     restart: unless-stopped
     profiles: ["chrome", "2024", "all"]
  
-  # --- 2025 ---
   chrome-132:
     image: selenium/standalone-chrome:4.28.1-20250202
     container_name: chrome-132
@@ -199,7 +197,6 @@ services:
  
   # ===================== FIREFOX =====================
  
-  # --- 2021 (eind) ---
   firefox-95:
     image: selenium/standalone-firefox:4.1.0-20211209
     container_name: firefox-95
@@ -214,7 +211,6 @@ services:
     restart: unless-stopped
     profiles: ["firefox", "2021", "all"]
  
-  # --- 2022 ---
   firefox-97:
     image: selenium/standalone-firefox:4.1.2-20220217
     container_name: firefox-97
@@ -243,7 +239,6 @@ services:
     restart: unless-stopped
     profiles: ["firefox", "2022", "all"]
  
-  # --- 2023 ---
   firefox-109:
     image: selenium/standalone-firefox:4.8.0-20230131
     container_name: firefox-109
@@ -272,7 +267,6 @@ services:
     restart: unless-stopped
     profiles: ["firefox", "2023", "all"]
  
-  # --- 2024 ---
   firefox-122:
     image: selenium/standalone-firefox:4.17.0-20240123
     container_name: firefox-122
@@ -301,7 +295,6 @@ services:
     restart: unless-stopped
     profiles: ["firefox", "2024", "all"]
  
-  # --- 2025 ---
   firefox-134:
     image: selenium/standalone-firefox:4.28.1-20250202
     container_name: firefox-134
@@ -332,7 +325,6 @@ services:
  
   # ===================== EDGE =====================
  
-  # --- 2021 (eind) ---
   edge-96:
     image: selenium/standalone-edge:4.1.0-20211209
     container_name: edge-96
@@ -347,7 +339,6 @@ services:
     restart: unless-stopped
     profiles: ["edge", "2021", "all"]
  
-  # --- 2022 ---
   edge-98:
     image: selenium/standalone-edge:4.1.2-20220217
     container_name: edge-98
@@ -376,7 +367,6 @@ services:
     restart: unless-stopped
     profiles: ["edge", "2022", "all"]
  
-  # --- 2023 ---
   edge-109:
     image: selenium/standalone-edge:4.8.0-20230131
     container_name: edge-109
@@ -405,7 +395,6 @@ services:
     restart: unless-stopped
     profiles: ["edge", "2023", "all"]
  
-  # --- 2024 ---
   edge-121:
     image: selenium/standalone-edge:4.17.0-20240123
     container_name: edge-121
@@ -434,7 +423,6 @@ services:
     restart: unless-stopped
     profiles: ["edge", "2024", "all"]
  
-  # --- 2025 ---
   edge-132:
     image: selenium/standalone-edge:4.28.1-20250202
     container_name: edge-132
@@ -462,23 +450,109 @@ services:
     shm_size: "2g"
     restart: unless-stopped
     profiles: ["edge", "2025", "all"]
-EOF
+ 
+EOFCOMPOSE
+```
+ 
+---
+ 
+## Stap 3 — Lab management script installeren
+ 
+```bash
+cat > ~/browser-lab/lab.sh << 'LABEOF'
+#!/bin/bash
+IP=$(hostname -I | awk '{print $1}')
+LABDIR=~/browser-lab
+ 
+case "$1" in
+  start)
+    PROFILE="${2:-all}"
+    echo "Starting containers (profile: $PROFILE)..."
+    cd "$LABDIR" && docker compose --profile "$PROFILE" up -d
+    echo ""
+    docker ps --format "table {{.Names}}\t{{.Ports}}" | grep -v "NAMES" | sort
+    echo ""
+    echo "Vervang localhost door $IP voor netwerktoegang."
+    ;;
+  stop)
+    if [ -n "$2" ]; then
+      cd "$LABDIR" && docker compose stop "$2"
+    else
+      cd "$LABDIR" && docker compose --profile all stop
+    fi
+    ;;
+  urls)
+    echo "--- Chrome ---"
+    echo "  chrome-96 (2021) http://$IP:7001"
+    echo "  chrome-98 (2022) http://$IP:7002"
+    echo "  chrome-108 (2022) http://$IP:7003"
+    echo "  chrome-109 (2023) http://$IP:7004"
+    echo "  chrome-119 (2023) http://$IP:7005"
+    echo "  chrome-121 (2024) http://$IP:7006"
+    echo "  chrome-130 (2024) http://$IP:7007"
+    echo "  chrome-132 (2025) http://$IP:7008"
+    echo "  chrome-140 (2025) http://$IP:7009"
+    echo "--- Firefox ---"
+    echo "  firefox-95 (2021) http://$IP:7101"
+    echo "  firefox-97 (2022) http://$IP:7102"
+    echo "  firefox-107 (2022) http://$IP:7103"
+    echo "  firefox-109 (2023) http://$IP:7104"
+    echo "  firefox-120 (2023) http://$IP:7105"
+    echo "  firefox-122 (2024) http://$IP:7106"
+    echo "  firefox-131 (2024) http://$IP:7107"
+    echo "  firefox-134 (2025) http://$IP:7108"
+    echo "  firefox-143 (2025) http://$IP:7109"
+    echo "--- Edge ---"
+    echo "  edge-96 (2021) http://$IP:7201"
+    echo "  edge-98 (2022) http://$IP:7202"
+    echo "  edge-108 (2022) http://$IP:7203"
+    echo "  edge-109 (2023) http://$IP:7204"
+    echo "  edge-119 (2023) http://$IP:7205"
+    echo "  edge-121 (2024) http://$IP:7206"
+    echo "  edge-130 (2024) http://$IP:7207"
+    echo "  edge-132 (2025) http://$IP:7208"
+    echo "  edge-140 (2025) http://$IP:7209"
+    echo ""
+    echo "Wachtwoord: secret"
+    ;;
+  status)
+    docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}" 2>/dev/null
+    echo ""
+    free -h
+    ;;
+  *)
+    echo "Browser Test Lab"
+    echo ""
+    echo "  lab start [profile]   profiles: all, chrome, firefox, edge, 2021-2025"
+    echo "  lab stop [naam]       Stop alles of één container"
+    echo "  lab urls              Toon alle noVNC URLs"
+    echo "  lab status            Systeem status"
+    ;;
+esac
+LABEOF
+ 
+chmod +x ~/browser-lab/lab.sh
+ 
+# Alias toevoegen (werkt voor bash en zsh)
+SHELL_RC="$HOME/.bashrc"
+[ -f "$HOME/.zshrc" ] && SHELL_RC="$HOME/.zshrc"
+grep -q 'alias lab=' "$SHELL_RC" 2>/dev/null || echo 'alias lab="~/browser-lab/lab.sh"' >> "$SHELL_RC"
+source "$SHELL_RC"
 ```
  
 ---
  
 ## Stap 4 — Docker images downloaden
  
-Pull alle images. Dit duurt lang (~30-60 min afhankelijk van internetsnelheid).
+Dit duurt ~30-60 minuten. Je kunt per jaar pullen om het beheersbaarder te houden.
  
 ```bash
 cd ~/browser-lab
+ 
+# Alles in één keer
 docker compose --profile all pull
-```
  
-Als de pull vastloopt (TLS timeout), druk Ctrl+C en probeer opnieuw — al gedownloade layers worden overgeslagen. Je kunt ook per jaar pullen:
- 
-```bash
+# Of per jaar (bij trage verbinding)
 docker compose --profile 2021 pull
 docker compose --profile 2022 pull
 docker compose --profile 2023 pull
@@ -486,112 +560,61 @@ docker compose --profile 2024 pull
 docker compose --profile 2025 pull
 ```
  
+Als het vastloopt (TLS timeout): Ctrl+C en opnieuw. Al gedownloade layers worden overgeslagen.
+ 
 ---
  
-## Stap 5 — Containers starten
- 
-Start nooit alle 30 tegelijk. Met 4 GB RAM kun je ~3-4 containers tegelijk draaien.
+## Stap 5 — Testen
  
 ```bash
-cd ~/browser-lab
+# Start browsers van 2024
+lab start 2024
  
-# Per browser (alle versies van één browser)
-docker compose --profile chrome up -d
+# Bekijk URLs
+lab urls
  
-# Per jaar (Chrome + Firefox + Edge van dat jaar)
-docker compose --profile 2024 up -d
+# Open in je browser:
+# http://localhost:7006 → Chrome 121
+# http://localhost:7106 → Firefox 122
+# http://localhost:7206 → Edge 121
  
-# Individuele containers
-docker compose up chrome-130 firefox-131 edge-130 -d
-```
+# noVNC wachtwoord: secret
+# Voor fullscreen: http://localhost:7006/?autoconnect=1&resize=scale
  
----
+# In het noVNC-scherm: rechtermuisklik → Applications → Network → browser openen
  
-## Stap 6 — Browsers openen via noVNC
- 
-Open je webbrowser in de VM (of op een andere computer op het netwerk) en ga naar:
-
-http://localhost:4401  
-> selium grid overview
-
-browser vinbden, op de selium grid pagina:  
-`Rechter klik → Applications → Network`  
-
- 
-| Container   | noVNC URL                        |
-|-------------|----------------------------------|
-| chrome-96   | http://localhost:7001            |
-| chrome-98   | http://localhost:7002            |
-| chrome-108  | http://localhost:7003            |
-| chrome-109  | http://localhost:7004            |
-| chrome-119  | http://localhost:7005            |
-| chrome-121  | http://localhost:7006            |
-| chrome-130  | http://localhost:7007            |
-| chrome-132  | http://localhost:7008            |
-| chrome-140  | http://localhost:7009            |
-| firefox-95  | http://localhost:7101            |
-| firefox-97  | http://localhost:7102            |
-| firefox-107 | http://localhost:7103            |
-| firefox-109 | http://localhost:7104            |
-| firefox-120 | http://localhost:7105            |
-| firefox-122 | http://localhost:7106            |
-| firefox-131 | http://localhost:7107            |
-| firefox-134 | http://localhost:7108            |
-| firefox-143 | http://localhost:7109            |
-| edge-96     | http://localhost:7201            |
-| edge-98     | http://localhost:7202            |
-| edge-108    | http://localhost:7203            |
-| edge-109    | http://localhost:7204            |
-| edge-119    | http://localhost:7205            |
-| edge-121    | http://localhost:7206            |
-| edge-130    | http://localhost:7207            |
-| edge-132    | http://localhost:7208            |
-| edge-140    | http://localhost:7209            |
- 
-Vanaf een andere computer op je netwerk: vervang `localhost` door het IP-adres van de VM (`hostname -I`).
- 
----
- 
-## Stap 7 — Containers stoppen
- 
-```bash
-cd ~/browser-lab
+# Status bekijken
+lab status
  
 # Alles stoppen
-docker compose --profile all stop
- 
-# Specifiek profiel stoppen
-docker compose --profile 2024 stop
- 
-# Individueel
-docker compose stop chrome-130
-```
- 
----
- 
-## Stap 8 — Status bekijken
- 
-```bash
-docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+lab stop
 ```
  
 ---
  
 ## Overzicht browser versies
  
-| Jaar | Chrome      | Firefox      | Edge        |
-|------|-------------|--------------|-------------|
-| 2021 | 96 (eind)   | 95 (eind)    | 96 (eind)   |
-| 2022 | 98, 108     | 97, 107      | 98, 108     |
-| 2023 | 109, 119    | 109, 120     | 109, 119    |
-| 2024 | 121, 130    | 122, 131     | 121, 130    |
-| 2025 | 132, 140    | 134, 143     | 132, 140    |
+| Jaar | Chrome    | Firefox    | Edge      |
+|------|-----------|------------|-----------|
+| 2021 | 96        | 95         | 96        |
+| 2022 | 98, 108   | 97, 107    | 98, 108   |
+| 2023 | 109, 119  | 109, 120   | 109, 119  |
+| 2024 | 121, 130  | 122, 131   | 121, 130  |
+| 2025 | 132, 140  | 134, 143   | 132, 140  |
  
-Browserversies zijn benaderingen — de exacte versie hangt af van wat Selenium op die datum bundelde.
+## noVNC poorten
  
----
+| Poort range | Browser |
+|-------------|---------|
+| 7001-7009   | Chrome  |
+| 7101-7109   | Firefox |
+| 7201-7209   | Edge    |
  
-## Opmerkingen
-- **Vroeg 2021** (Chrome 88, Firefox 85) valt vóór Selenium 4 en is niet beschikbaar met noVNC. We beginnen bij eind 2021.
-- **Fedora 43** gebruikt `dnf5`. De Docker repo syntax is `dnf config-manager addrepo --from-repofile=URL` (niet `--add-repo`).
-- Als een image tag niet werkt, check de beschikbare tags op https://hub.docker.com/r/selenium/standalone-chrome/tags
+## Bekende problemen
+ 
+- **Opera**: niet beschikbaar als Selenium Docker image (deprecated sinds 2021)
+- **Vroeg 2021**: Chrome 88, Firefox 85 vallen vóór Selenium 4, niet beschikbaar met noVNC
+- **noVNC wachtwoord**: altijd `secret` (ook bij oudere images)
+- **RAM**: met 8 GB kun je ~6-8 containers tegelijk, met 16 GB alles
+- **Fedora 43+ dnf5**: gebruik `dnf config-manager addrepo --from-repofile=URL`
+- Als een image tag niet werkt: check https://hub.docker.com/r/selenium/standalone-chrome/tags
