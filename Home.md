@@ -30,7 +30,7 @@ Terminal
 
 Browser testing lab
 - [Browser testing lab ‐ local computer](https://github.com/vsheo/only-arch/wiki/Browser-testing-lab-%E2%80%90-local-computer)
-- [Fase 1: Browser Testing Lab — VMware localhost + networkhost](https://github.com/vsheo/only-arch/wiki/VMware-Browser-Test-Lab-%E2%80%94-Volledige-Tutorial)
+- [Fase 1: Browser Testing Lab — VM Setup & Configuratie](https://github.com/vsheo/only-arch/wiki/VMware-Browser-Test-Lab-%E2%80%94-Volledige-Tutorial)
 - Fase 2: Browser Testing Lab — Kickstart installer
 
 future wiki's
