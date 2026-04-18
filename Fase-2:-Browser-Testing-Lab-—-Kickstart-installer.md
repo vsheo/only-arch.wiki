@@ -746,6 +746,9 @@ python3 -m http.server 8080
 3. Druk op **Tab** (BIOS) of **e** (UEFI) om de boot parameters te bewerken
 4. Voeg aan het einde van de `linux` of `linuxefi` regel toe:
 ```
+# Als kickstart op dezelfde ventoy USB staat:
+inst.ks=hd:LABEL=Ventoy:/kickstart.cfg
+
 # Als kickstart op dezelfde USB staat:
 inst.ks=hd:LABEL=Fedora-WS-Live:/kickstart.cfg
  
