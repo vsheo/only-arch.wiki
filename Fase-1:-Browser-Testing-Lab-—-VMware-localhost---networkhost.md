@@ -1,4 +1,4 @@
-# Browser Test Lab — Volledige Tutorial
+# Fase 1: Browser Testing Lab — VMware localhost + networkhost
  
 Fedora 43 VM in VMware met Chrome, Firefox en Edge (2021–2025).
 Toegang via noVNC in je browser. Getest en werkend op april 2026.
