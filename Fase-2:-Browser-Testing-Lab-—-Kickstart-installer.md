@@ -759,7 +759,20 @@ inst.ks=hd:/dev/sdb1:/kickstart.cfg
 inst.ks=http://192.168.1.50:8080/kickstart.cfg
 ```
  
-5. Druk op **Enter** (BIOS) of **Ctrl+X** (UEFI) om te booten
+5. Druk op **Enter** (BIOS) of **Ctrl+X** (UEFI) om te booten  
+
+**Alternatief:** als je een `/ventoy/ventoy.json` op de USB hebt aangemaakt,
+hoef je stap 2-5 niet te doen — de parameter wordt automatisch meegegeven:
+```
+{
+    "boot_params": [
+        {
+            "image": "/Fedora-Workstation-Live-x86_64-43-1.1.iso",
+            "param": "inst.ks=hd:LABEL=Ventoy:/kickstart.cfg"
+        }
+    ]
+}
+```
 6. De installatie draait nu volledig automatisch
 7. Na ~15-20 minuten herstart de machine
 8. Bij eerste boot trekt het firstboot-script automatisch alle 27 Docker images binnen (~20-40 min)
