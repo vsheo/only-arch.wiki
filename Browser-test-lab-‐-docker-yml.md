@@ -513,6 +513,10 @@ Open je webbrowser in de VM (of op een andere computer op het netwerk) en ga naa
 
 http://localhost:4401  
 > selium grid overview
+
+browser vinbden, op de selium grid pagina:  
+`Rechter klik → Applications → Network`  
+
  
 | Container   | noVNC URL                        |
 |-------------|----------------------------------|
