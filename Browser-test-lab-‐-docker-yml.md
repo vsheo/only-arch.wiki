@@ -510,6 +510,9 @@ docker compose up chrome-130 firefox-131 edge-130 -d
 ## Stap 6 — Browsers openen via noVNC
  
 Open je webbrowser in de VM (of op een andere computer op het netwerk) en ga naar:
+
+http://localhost:4401  
+> selium grid overview
  
 | Container   | noVNC URL                        |
 |-------------|----------------------------------|
